@@ -1,0 +1,106 @@
+{
+  "task": "regression",
+  "target": "Final_Exam_Score",
+  "algorithm": "CatBoostRegressor",
+  "random_seed": 42,
+  "raw_input_features": [
+    "Study_Hours_Per_Day",
+    "Attendance_Percentage",
+    "AI_Tools_Usage_Hours",
+    "Sleep_Hours_Per_Night",
+    "Previous_GPA",
+    "AI_Usage_Purpose"
+  ],
+  "model_feature_names": [
+    "Study_Hours_Per_Day",
+    "Attendance_Percentage",
+    "AI_Tools_Usage_Hours",
+    "Sleep_Hours_Per_Night",
+    "Previous_GPA",
+    "AI_Share",
+    "Study_Sleep_Ratio",
+    "Effective_Study_Hours",
+    "GPA_Study_Interaction",
+    "AI_Exceeds_Study",
+    "AI_Used",
+    "Purpose_Concept_Understanding",
+    "Purpose_Summarization",
+    "Purpose_Direct_Assignment_Solving",
+    "Purpose_Not_Used",
+    "AI_Hours_x_Purpose_Concept_Understanding",
+    "AI_Hours_x_Purpose_Summarization",
+    "AI_Hours_x_Purpose_Direct_Assignment_Solving"
+  ],
+  "purpose_categories": [
+    "Concept Understanding",
+    "Summarization",
+    "Direct Assignment Solving",
+    "Not Used"
+  ],
+  "best_hyperparameters": {
+    "iterations": 1000,
+    "learning_rate": 0.03352859824034489,
+    "depth": 3,
+    "l2_leaf_reg": 8.967269550889924,
+    "random_strength": 3.0854548787640517,
+    "bagging_temperature": 0.48288778220289286,
+    "border_count": 166
+  },
+  "cross_validation": {
+    "folds": 5,
+    "tuned_rmse_mean": 4.73172316353077,
+    "tuned_mae_mean": 3.750528315829358,
+    "tuned_r2_mean": 0.8394005650545756
+  },
+  "holdout_metrics": {
+    "RMSE": 4.784666452021768,
+    "MAE": 3.753212120561516,
+    "R2": 0.8395301729067088
+  },
+  "holdout_bootstrap_ci_95": {
+    "point_estimate": {
+      "RMSE": 4.784666452021768,
+      "MAE": 3.753212120561516,
+      "R2": 0.8395301729067088
+    },
+    "ci_lower_95": {
+      "RMSE": 4.551725504313578,
+      "MAE": 3.573511256227413,
+      "R2": 0.8180866186742032
+    },
+    "ci_upper_95": {
+      "RMSE": 5.027548412084514,
+      "MAE": 3.93990096847815,
+      "R2": 0.8572503432129706
+    }
+  },
+  "prediction_interval": {
+    "method": "split conformal on out-of-fold absolute residuals",
+    "nominal_coverage": 0.9,
+    "half_width": 7.713770866902772,
+    "empirical_holdout_coverage": 0.897
+  },
+  "training_rows": 4000,
+  "holdout_rows": 1000,
+  "production_model_training_rows": 5000,
+  "top_features_by_shap": [
+    "Effective_Study_Hours",
+    "GPA_Study_Interaction",
+    "Study_Hours_Per_Day",
+    "Previous_GPA",
+    "Attendance_Percentage",
+    "Purpose_Concept_Understanding",
+    "AI_Hours_x_Purpose_Concept_Understanding",
+    "Sleep_Hours_Per_Night"
+  ],
+  "benchmark_cv_rmse": {
+    "Ridge Regression": 4.6952,
+    "XGBoost": 4.8046,
+    "CatBoost": 4.8239,
+    "LightGBM": 4.8853,
+    "HistGradientBoosting": 4.8876,
+    "Extra Trees": 4.9216,
+    "Random Forest": 4.9393,
+    "Mean Baseline": 11.8208
+  }
+}
